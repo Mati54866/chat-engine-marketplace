@@ -1,6 +1,7 @@
 <div align="center">
   <br />
   <div>
+    <a href="https://github.com/Mati54866/chat-engine-marketplace/actions"><img src="https://github.com/Mati54866/chat-engine-marketplace/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
     <img src="https://img.shields.io/badge/-React_JS-black?style=for-the-badge&logoColor=white&logo=react&color=61DAFB" alt="react.js" />
     <img src="https://img.shields.io/badge/-Chat_Engine-black?style=for-the-badge&logoColor=white&logo=chat&color=4A90E2" alt="chat-engine" />
     <img src="https://img.shields.io/badge/-Axios-black?style=for-the-badge&logoColor=white&logo=axios&color=5A29E4" alt="axios" />
