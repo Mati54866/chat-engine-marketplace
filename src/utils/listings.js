@@ -72,3 +72,43 @@ export function sortListings(listings, sortBy = 'default') {
       return copy
   }
 }
+
+/**
+ * Returns the minimum and maximum numeric listing prices across `listings`.
+ */
+export function getListingPriceRange(listings) {
+  if (!Array.isArray(listings) || listings.length === 0) {
+    return { min: null, max: null }
+  }
+
+  const prices = listings
+    .map((item) => parsePrice(item?.custom_json?.price))
+    .filter((price) => price !== null)
+
+  if (prices.length === 0) {
+    return { min: null, max: null }
+  }
+
+  return {
+    min: Math.min(...prices),
+    max: Math.max(...prices),
+  }
+}
+
+/**
+ * Groups marketplace listings by normalized seller username.
+ */
+export function groupListingsBySeller(listings) {
+  if (!Array.isArray(listings)) {
+    return {}
+  }
+
+  return listings.reduce((acc, listing) => {
+    const key = (listing?.username || 'unknown').trim().toLowerCase()
+    if (!acc[key]) {
+      acc[key] = []
+    }
+    acc[key].push(listing)
+    return acc
+  }, {})
+}
