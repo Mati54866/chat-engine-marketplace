@@ -6,12 +6,14 @@ import { Button, Empty } from 'antd'
  */
 const EmptyState = ({
   description = 'No items found',
+  image = Empty.PRESENTED_IMAGE_SIMPLE,
   actionLabel,
   onAction,
+  style,
 }) => {
   return (
-    <div style={{ padding: '48px 16px', textAlign: 'center' }}>
-      <Empty description={description}>
+    <div style={{ padding: '48px 16px', textAlign: 'center', ...style }}>
+      <Empty image={image} description={description}>
         {actionLabel && onAction && (
           <Button type="primary" onClick={onAction}>
             {actionLabel}
