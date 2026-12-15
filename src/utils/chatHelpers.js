@@ -40,3 +40,37 @@ export function buildDirectChatPayload(usernames, title = '') {
     ...(title ? { title } : {}),
   }
 }
+
+/**
+ * Checks whether the chat's last message is unread by `currentUsername`.
+ */
+export function hasUnreadMessages(chat, currentUsername) {
+  const lastMessageId = chat?.last_message?.id
+  if (!lastMessageId || !Array.isArray(chat?.people)) {
+    return false
+  }
+
+  const participant = chat.people.find(
+    (entry) => entry?.person?.username === currentUsername
+  )
+  if (!participant) {
+    return false
+  }
+
+  return participant.last_read !== lastMessageId
+}
+
+/**
+ * Returns a plain-text preview of the latest message in a Chat Engine chat.
+ */
+export function getLastMessagePreview(chat, maxLength = 60) {
+  const rawText = chat?.last_message?.text || ''
+  const cleaned = rawText.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+  if (!cleaned) {
+    return 'No messages yet'
+  }
+  if (cleaned.length <= maxLength) {
+    return cleaned
+  }
+  return `${cleaned.slice(0, maxLength - 3).trimEnd()}...`
+}
