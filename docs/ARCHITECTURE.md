@@ -11,9 +11,9 @@
 - `src/DetailsPage/` — Product detail view and direct-chat initiation (`getOrCreateChat.js`, `Chat.js`)
 - `src/ChatsPage/` — Full-page Chat Engine inbox for active buyer/seller conversations
 - `src/Navbar/` — Navigation bar and user switching/creation modal (`UserModal.js`, `createUser.js`, `getUsers.js`)
-- `src/components/` — Reusable Ant Design UI components (`EmptyState.js`, `ListingBadge.js`)
-- `src/hooks/` — Custom React hooks (`useDebounce.js`, `useSavedListings.js`)
-- `src/utils/` — Pure helpers for pricing, listing filters/sorting, validation, storage, and chat payloads
+- `src/components/` — Reusable Ant Design UI components (`EmptyState.js`, `ListingBadge.js`, `SellerAvatar.js`, `LoadingSpinner.js`, `ErrorBanner.js`, `PriceTag.js`, `SearchInput.js`, exported via `index.js`)
+- `src/hooks/` — Custom React hooks (`useDebounce.js`, `useSavedListings.js`, `useClipboard.js`, `useDisclosure.js`, `useMediaQuery.js`, exported via `index.js`)
+- `src/utils/` — Pure helpers for pricing, listing filters/sorting, validation, storage, dates, strings, pagination, clipboard, and chat payloads (exported via `index.js`)
 
 ## Environment Configuration
 
