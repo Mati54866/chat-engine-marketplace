@@ -1,8 +1,17 @@
+function isBrowserStorageAvailable(key) {
+  return (
+    typeof key === 'string' &&
+    key.length > 0 &&
+    typeof window !== 'undefined' &&
+    Boolean(window.localStorage)
+  )
+}
+
 /**
  * Safely reads and parses a JSON value from localStorage.
  */
 export function readStorage(key, fallback = null) {
-  if (typeof window === 'undefined' || !window.localStorage) {
+  if (!isBrowserStorageAvailable(key)) {
     return fallback
   }
 
@@ -18,7 +27,7 @@ export function readStorage(key, fallback = null) {
  * Safely serializes and writes a JSON value to localStorage.
  */
 export function writeStorage(key, value) {
-  if (typeof window === 'undefined' || !window.localStorage) {
+  if (!isBrowserStorageAvailable(key)) {
     return false
   }
 
@@ -34,7 +43,7 @@ export function writeStorage(key, value) {
  * Safely removes an entry from localStorage.
  */
 export function removeStorage(key) {
-  if (typeof window === 'undefined' || !window.localStorage) {
+  if (!isBrowserStorageAvailable(key)) {
     return false
   }
 
