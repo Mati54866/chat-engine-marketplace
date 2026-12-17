@@ -5,14 +5,15 @@ import { useEffect, useState } from 'react'
  */
 export function useDebounce(value, delayMs = 250) {
   const [debouncedValue, setDebouncedValue] = useState(value)
+  const safeDelay = Number.isFinite(delayMs) && delayMs >= 0 ? delayMs : 0
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedValue(value)
-    }, delayMs)
+    }, safeDelay)
 
     return () => clearTimeout(timer)
-  }, [value, delayMs])
+  }, [value, safeDelay])
 
   return debouncedValue
 }
