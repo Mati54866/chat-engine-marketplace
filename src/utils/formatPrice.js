@@ -11,12 +11,12 @@ export function parsePrice(rawPrice) {
     return null
   }
 
-  const cleaned = rawPrice.replace(/[^0-9.]/g, '')
-  if (!cleaned) {
+  const normalized = rawPrice.replace(/,/g, '').replace(/[^0-9.]/g, '')
+  if (!normalized || (normalized.match(/\./g) || []).length > 1) {
     return null
   }
 
-  const parsed = parseFloat(cleaned)
+  const parsed = parseFloat(normalized)
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : null
 }
 
