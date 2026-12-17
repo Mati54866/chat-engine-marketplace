@@ -6,23 +6,26 @@ export function truncateText(text, maxLength = 100) {
     return ''
   }
 
-  const trimmed = text.trim()
-  if (trimmed.length <= maxLength || maxLength <= 3) {
-    return trimmed
+  const normalized = text.replace(/\s+/g, ' ').trim()
+  if (normalized.length <= maxLength || maxLength <= 3) {
+    return normalized
   }
 
-  return `${trimmed.slice(0, maxLength - 3).trimEnd()}...`
+  return `${normalized.slice(0, maxLength - 3).trimEnd()}...`
 }
 
 /**
  * Extracts up to two uppercase initials from a user's full name or username.
  */
 export function getInitials(name, fallback = '?') {
-  if (typeof name !== 'string' || !name.trim()) {
+  if (typeof name !== 'string') {
     return fallback
   }
 
-  const parts = name.trim().split(/\s+/)
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) {
+    return fallback
+  }
   if (parts.length === 1) {
     return parts[0].slice(0, 2).toUpperCase()
   }
