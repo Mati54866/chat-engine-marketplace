@@ -11,17 +11,28 @@ export function isValidEmail(email) {
  * Checks that a Chat Engine user secret meets minimum length requirements.
  */
 export function isValidSecret(secret, minLength = 6) {
-  return typeof secret === 'string' && secret.trim().length >= minLength
+  const safeMin = minLength > 0 ? minLength : 1
+  return typeof secret === 'string' && secret.trim().length >= safeMin
 }
 
 /**
  * Validates that a listing price string or number is positive.
  */
 export function isValidListingPrice(rawPrice) {
-  const numeric =
-    typeof rawPrice === 'number'
-      ? rawPrice
-      : parseFloat(String(rawPrice || '').replace(/[^0-9.]/g, ''))
+  if (typeof rawPrice === 'number') {
+    return Number.isFinite(rawPrice) && rawPrice > 0
+  }
+
+  if (typeof rawPrice !== 'string') {
+    return false
+  }
+
+  const cleaned = rawPrice.replace(/,/g, '').replace(/[^0-9.]/g, '')
+  if (!cleaned || (cleaned.match(/\./g) || []).length > 1) {
+    return false
+  }
+
+  const numeric = parseFloat(cleaned)
   return Number.isFinite(numeric) && numeric > 0
 }
 
