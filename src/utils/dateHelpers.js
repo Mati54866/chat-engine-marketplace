@@ -20,7 +20,11 @@ export function formatMessageTime(input, locale = 'en-US') {
 /**
  * Formats a timestamp into a concise relative string (e.g. "5m ago", "2d ago").
  */
-export function formatRelativeTime(input, nowMs = Date.now()) {
+export function formatRelativeTime(
+  input,
+  nowMs = Date.now(),
+  locale = 'en-US'
+) {
   if (!input) {
     return ''
   }
@@ -51,7 +55,7 @@ export function formatRelativeTime(input, nowMs = Date.now()) {
     return `${diffDays}d ago`
   }
 
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString(locale, {
     month: 'short',
     day: 'numeric',
   })
