@@ -14,10 +14,12 @@ export function paginateItems(items, page = 1, pageSize = 12) {
     }
   }
 
-  const safePageSize = pageSize > 0 ? Math.floor(pageSize) : 12
+  const safePageSize =
+    Number.isFinite(pageSize) && pageSize > 0 ? Math.floor(pageSize) : 12
   const totalItems = items.length
   const totalPages = Math.max(1, Math.ceil(totalItems / safePageSize))
-  const currentPage = Math.min(Math.max(1, Math.floor(page)), totalPages)
+  const numericPage = Number.isFinite(page) ? Math.floor(page) : 1
+  const currentPage = Math.min(Math.max(1, numericPage), totalPages)
   const start = (currentPage - 1) * safePageSize
 
   return {
