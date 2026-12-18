@@ -3,12 +3,13 @@
  */
 export function getOtherParticipant(chat, currentUsername) {
   const people = chat?.people
-  if (!Array.isArray(people)) {
+  if (!Array.isArray(people) || typeof currentUsername !== 'string') {
     return null
   }
 
+  const normalizedCurrent = currentUsername.trim()
   const match = people.find(
-    (entry) => entry?.person?.username !== currentUsername
+    (entry) => entry?.person?.username && entry.person.username !== normalizedCurrent
   )
   return match ? match.person : null
 }
