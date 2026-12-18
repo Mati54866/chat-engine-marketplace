@@ -22,7 +22,7 @@ export function filterListings(listings, query = '') {
     return []
   }
 
-  const normalized = query.trim().toLowerCase()
+  const normalized = typeof query === 'string' ? query.trim().toLowerCase() : ''
   if (!normalized) {
     return listings
   }
