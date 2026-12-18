@@ -4,10 +4,15 @@ import { useEffect, useState } from 'react'
  * Subscribes to a CSS media query for responsive marketplace layouts.
  */
 export function useMediaQuery(query, defaultMatches = false) {
-  const [matches, setMatches] = useState(defaultMatches)
+  const [matches, setMatches] = useState(Boolean(defaultMatches))
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) {
+    if (
+      typeof query !== 'string' ||
+      !query.trim() ||
+      typeof window === 'undefined' ||
+      !window.matchMedia
+    ) {
       return
     }
 
