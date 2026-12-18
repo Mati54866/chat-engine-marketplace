@@ -12,7 +12,15 @@ export function useSavedListings() {
   useEffect(() => {
     const initial = readStorage(SAVED_LISTINGS_KEY, [])
     if (Array.isArray(initial)) {
-      setSavedUsernames(initial)
+      const sanitized = Array.from(
+        new Set(
+          initial
+            .filter((item) => typeof item === 'string')
+            .map((item) => item.trim())
+            .filter(Boolean)
+        )
+      )
+      setSavedUsernames(sanitized)
     }
   }, [])
 
