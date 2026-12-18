@@ -7,6 +7,8 @@ import { copyToClipboard } from '../utils/clipboard'
 export function useClipboard(resetDelayMs = 2000) {
   const [copied, setCopied] = useState(false)
   const timerRef = useRef(null)
+  const safeDelay =
+    Number.isFinite(resetDelayMs) && resetDelayMs >= 0 ? resetDelayMs : 2000
 
   useEffect(() => {
     return () => {
@@ -23,17 +25,18 @@ export function useClipboard(resetDelayMs = 2000) {
 
       if (timerRef.current !== null) {
         clearTimeout(timerRef.current)
+        timerRef.current = null
       }
 
       if (ok) {
         timerRef.current = setTimeout(() => {
           setCopied(false)
-        }, resetDelayMs)
+        }, safeDelay)
       }
 
       return ok
     },
-    [resetDelayMs]
+    [safeDelay]
   )
 
   return { copied, copy }
