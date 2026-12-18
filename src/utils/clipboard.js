@@ -2,7 +2,12 @@
  * Copies text to the clipboard with an SSR guard and textarea fallback.
  */
 export async function copyToClipboard(text) {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
+  if (
+    typeof text !== 'string' ||
+    text.length === 0 ||
+    typeof window === 'undefined' ||
+    typeof document === 'undefined'
+  ) {
     return false
   }
 
