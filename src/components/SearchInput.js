@@ -12,6 +12,9 @@ const SearchInput = ({
   onSearch,
   placeholder = 'Search textbooks or sellers...',
   allowClear = true,
+  disabled = false,
+  size = 'middle',
+  className,
   style,
 }) => {
   return (
@@ -21,6 +24,9 @@ const SearchInput = ({
       onSearch={(nextValue) => onSearch && onSearch(nextValue)}
       placeholder={placeholder}
       allowClear={allowClear}
+      disabled={disabled}
+      size={size}
+      className={className}
       style={{ maxWidth: 420, ...style }}
     />
   )
