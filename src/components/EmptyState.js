@@ -9,10 +9,14 @@ const EmptyState = ({
   image = Empty.PRESENTED_IMAGE_SIMPLE,
   actionLabel,
   onAction,
+  className,
   style,
 }) => {
   return (
-    <div style={{ padding: '48px 16px', textAlign: 'center', ...style }}>
+    <div
+      className={className}
+      style={{ padding: '48px 16px', textAlign: 'center', ...style }}
+    >
       <Empty image={image} description={description}>
         {actionLabel && onAction && (
           <Button type="primary" onClick={onAction}>
